@@ -671,6 +671,12 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
   .panel{border-radius:0;padding:2.6rem 1.25rem}
   .panel h2{font-size:1.95rem;margin-bottom:1.5rem}
   .panel .btn{width:100%;justify-content:center;min-height:56px}
+  /* en celular el fondo de escritorio (líneas que convergen, monograma, halo) se deforma: solo navy y una luz */
+  .panel-lineas,.panel-marca,.panel-aura.a2{display:none}
+  .panel .btn-primario::after{display:none}
+  .panel .btn-primario{box-shadow:0 14px 28px -16px rgba(0,0,0,.6)}
+  .panel-aura.a1{width:160%;right:auto;left:50%;top:-95%;transform:translateX(-50%);animation:none;
+    background:radial-gradient(closest-side,rgba(224,118,59,.22),transparent 72%)}
   footer{padding-block:2rem 2.4rem}
   .remate{font-size:1.2rem}
 
