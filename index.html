@@ -553,7 +553,7 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
    (delta4/landing-variantes/mobile-2026-12/prototipos.html). En escritorio no cambia nada.
    Orden: titular + botón → las cinco preguntas en tarjetas que se pasan con el dedo →
    «Todo esto ya está en tus datos» → el camino en 3×2 → tres herramientas → cierre en navy. */
-.puntos,.rueda{display:none}
+.puntos,.rueda,.cel-ctas,.nav-wa,.desliza,.pie-logo,.pie-acc,.pie-legal{display:none}
 @media (max-width:600px){
   main{display:flex;flex-direction:column}
   .hero{order:1} #dolores{order:2} #ciclo{order:3} #automatizamos{order:4} #nosotros{order:5} #cta{order:6}
@@ -569,7 +569,6 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
   .hero{padding-block:2.4rem 1.4rem}
   .b3,.visual-hero{display:none}
   .hero h1{margin-bottom:0}
-  .hero-cta{display:flex;justify-content:center;width:100%;min-height:56px;margin-top:1.9rem}
 
   /* preguntas: carrusel */
   #dolores{padding-top:1rem}
@@ -661,8 +660,17 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
   .franja{display:block;padding:0;margin:0;border:0;background:none;text-align:left}
   .franja .dif{display:flex;align-items:center;gap:.85rem;padding:.9rem 0;border-top:1px solid var(--line)}
   .franja .dif:last-child{border-bottom:1px solid var(--line)}
-  .franja .dif::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;
-    background:var(--verde-tinte) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155c42' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+  /* tildes que se dibujan: el círculo de fondo y la tilde (::after) que se descubre de izquierda a derecha */
+  .franja .dif{position:relative}
+  .franja .dif::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:var(--verde-tinte)}
+  .franja .dif::after{content:"";position:absolute;left:0;top:50%;width:30px;height:30px;margin-top:-15px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155c42' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat;clip-path:inset(0 100% 0 0);
+    transition:clip-path .55s var(--e-quart) calc(var(--j,0) * 140ms + 180ms)}
+  html.js .franja .dif{opacity:0;transform:translateY(8px);
+    transition:opacity .5s var(--e-quint) calc(var(--j,0) * 140ms),transform .5s var(--e-quint) calc(var(--j,0) * 140ms)}
+  .franja .dif:nth-of-type(2){--j:1} .franja .dif:nth-of-type(3){--j:2} .franja .dif:nth-of-type(4){--j:3}
+  html.js .franja.in .dif{opacity:1;transform:none}
+  html:not(.js) .franja .dif::after,.franja.in .dif::after{clip-path:inset(0)}
   .franja b{font:650 1.08rem/1.25 var(--f-d);color:var(--ink)}
 
   /* cierre a todo el ancho */
@@ -678,14 +686,64 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
   .panel-aura.a1{width:160%;right:auto;left:50%;top:-95%;transform:translateX(-50%);animation:none;
     background:radial-gradient(closest-side,rgba(224,118,59,.22),transparent 72%)}
   footer{padding-block:2rem 2.4rem}
-  .remate{font-size:1.2rem}
+
+  /* botones: WhatsApp primero, Calendly segundo, y una línea de confianza */
+  .nav-wa{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;margin-left:.4rem;padding:0 .95rem;border-radius:999px;
+    border:1.5px solid var(--line-2);color:var(--naranja-deep);font:600 .9rem/1 var(--f-t);text-decoration:none}
+  .cel-ctas{display:grid;gap:.7rem;margin-top:1.9rem}
+  .cel-ctas .btn{width:100%;justify-content:center;min-height:56px}
+  .cel-ctas .wa-ico{flex:none}
+  .btn-segundo{background:transparent;color:var(--naranja-deep);border:1.5px solid var(--line-2);box-shadow:none}
+  .cel-ctas.en-oscuro .btn-segundo{color:#fff;border-color:rgba(255,255,255,.28)}
+  .confianza{display:flex;justify-content:center;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.2rem;font:500 .84rem/1.2 var(--f-t);color:var(--ink-2)}
+  .en-oscuro .confianza{color:var(--ink-oscuro)}
+  .confianza span{display:inline-flex;align-items:center;gap:.35rem}
+  .confianza span::before{content:"";width:15px;height:15px;background:currentColor;opacity:.9;
+    -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+  .confianza .cf-1{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  .confianza .cf-2{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E")}
+  .confianza .cf-3{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+  .confianza .cf-1::before{color:var(--verde)}
+  .en-oscuro .confianza .cf-1::before{color:#9fdcbf}
+  .panel .botones{display:none}
+  .panel .cel-ctas{margin-top:0}
+
+  /* botones que responden al dedo */
+  .btn,.nav-wa,.pie-acc a{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:transform .12s ease}
+  .btn:active,.nav-wa:active{transform:scale(.97)}
+  .onda{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);pointer-events:none;animation:onda .6s ease-out forwards}
+  .btn-segundo .onda,.nav-wa .onda,.pie-acc .onda{background:rgba(177,83,27,.16)}
+  @keyframes onda{to{transform:scale(4);opacity:0}}
+
+  /* pista de que se desliza */
+  .desliza{order:3;display:flex;justify-content:center;align-items:center;gap:.35rem;margin:-.2rem 0 .5rem;
+    font:600 .8rem/1 var(--f-t);color:var(--ink-2);transition:opacity .4s}
+  .desliza.fuera{opacity:0}
+  #dolores .puntos{order:3}
+  .charla.pista > *,.ramas.pista > *{animation:pista 1.5s var(--e-quint) 1}
+  @keyframes pista{0%,100%{transform:none}35%{transform:translateX(-52px)}}
+
+  /* pie de empresa */
+  footer{text-align:left;padding-block:2.2rem 2rem;background:#f6f7fa}
+  footer .marco{display:flex;flex-direction:column}
+  footer .linea,footer .a-notas{display:none}
+  .pie-logo{display:block;order:0;align-self:flex-start;width:auto;height:30px;margin-bottom:.8rem}
+  footer .remate{order:1;font-size:1.15rem;margin-bottom:1.1rem}
+  .pie-acc{order:2;display:grid;border-top:1px solid var(--line-2)}
+  .pie-acc a{display:flex;align-items:center;gap:.75rem;min-height:54px;border-bottom:1px solid var(--line-2);
+    color:var(--ink);text-decoration:none;font:600 1rem/1.2 var(--f-t)}
+  .pie-acc a svg{color:var(--naranja-deep);flex:none}
+  .pie-acc a span{flex:1}
+  .pie-acc a i{font-style:normal;color:var(--ink-3)}
+  .pie-legal{order:3;display:flex;justify-content:space-between;align-items:center;margin-top:1.1rem;font:500 .84rem/1 var(--f-t);color:var(--ink-2)}
+  .pie-legal a{color:inherit;text-decoration:none;display:inline-block;padding:.6rem .25rem}
 
   /* áreas táctiles */
   .barra{padding-block:.55rem;gap:.75rem}
   .logo{flex:none;min-height:44px}
   .idioma{gap:0}
   .idioma a,.idioma .actual{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;padding:0 .3rem}
-  .nav-cta,.navlinks ~ .nav-cta{display:inline-flex;align-items:center;min-height:44px;margin-left:.4rem}
+  .nav-cta,.navlinks ~ .nav-cta{display:none}
   footer .a-notas a{display:inline-block;padding-block:.75rem}
 }
 @media print{
@@ -872,6 +930,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
     </nav>
     <p class="idioma"><span class="actual" aria-current="true">ES</span><span class="sep" aria-hidden="true">/</span><a href="/en" hreflang="en" lang="en">EN</a></p>
     <a class="nav-cta" href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener">Agendá una charla <span class="flecha" aria-hidden="true">→</span></a>
+    <a class="nav-wa" href="https://wa.me/5493585177585?text=Hola%2C%20quiero%20la%20radiograf%C3%ADa%20de%20mi%20negocio" target="_blank" rel="noopener"><svg class="wa-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5l1-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z"/></svg><span>WhatsApp</span></a>
   </div>
 </header>
 
@@ -895,7 +954,11 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
         <li><i class="dot d-verde"></i>Leemos y construimos arriba</li>
         <li><i class="dot d-naranja"></i>Diseñamos, evaluamos, ejecutamos</li>
       </ul>
-      <a class="btn btn-primario hero-cta" href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener">Agendá una charla <span class="flecha" aria-hidden="true">→</span></a>
+      <div class="cel-ctas">
+        <a class="btn btn-primario" href="https://wa.me/5493585177585?text=Hola%2C%20quiero%20la%20radiograf%C3%ADa%20de%20mi%20negocio" target="_blank" rel="noopener"><svg class="wa-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5l1-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z"/></svg><span>Escribinos por WhatsApp</span></a>
+        <a class="btn btn-segundo" href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener"><span>Agendá una charla</span> <span class="flecha" aria-hidden="true">→</span></a>
+        <p class="confianza"><span class="cf-1">sin costo</span><span class="cf-2">30 minutos</span><span class="cf-3">elegís el horario</span></p>
+      </div>
     </div>
     <div class="visual-hero r" style="--d:.2s">
     <canvas id="gl-hero" aria-hidden="true"></canvas>
@@ -1025,6 +1088,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
       </article>
     </div>
 
+    <p class="desliza" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8H4M7 5L4 8l3 3M10 16h10M17 13l3 3-3 3"/></svg><span>deslizá</span></p>
     <div class="puntos" data-riel=".charla" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <p class="cierre r">Ninguno se arregla cambiando tus sistemas. Se arreglan haciéndolos hablar entre ellos — y viéndolos juntos, en un solo lugar.</p>
   </div>
@@ -1223,6 +1287,11 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
       <p class="cap"><svg width="22" height="10" viewBox="0 0 22 10" fill="none" aria-hidden="true"><path d="M1 7c3-5 5-5 8 0s5 5 8 0" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>El siguiente paso</p>
       <h2>Empecemos por la radiografía de tu negocio.</h2>
       <p class="lead">Relevamos tu operación y te mostramos, con tus propios números, cómo están trabajando tus procesos y dónde hay lugar para mejorar. Sin tocar lo que ya anda. Si hay algo para construir, lo ves antes de decidir.</p>
+      <div class="cel-ctas en-oscuro">
+        <a class="btn btn-primario" href="https://wa.me/5493585177585?text=Hola%2C%20quiero%20la%20radiograf%C3%ADa%20de%20mi%20negocio" target="_blank" rel="noopener"><svg class="wa-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5l1-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z"/></svg><span>Escribinos por WhatsApp</span></a>
+        <a class="btn btn-segundo" href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener"><span>Agendá una charla</span> <span class="flecha" aria-hidden="true">→</span></a>
+        <p class="confianza"><span class="cf-1">sin costo</span><span class="cf-2">30 minutos</span><span class="cf-3">elegís el horario</span></p>
+      </div>
       <div class="botones">
         <a class="btn btn-primario" href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener">Agendá una charla <span class="flecha" aria-hidden="true">→</span></a>
       </div>
@@ -1237,6 +1306,13 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
     <p class="linea"><span class="marca-f">DELTA<span class="punto">·</span>4C</span> · leemos tus datos sin tocar lo que factura · construimos arriba lo que te falta</p>
     <p class="remate">Tu negocio, más eficiente cada mes.</p>
     <p class="a-notas"><a href="/notas">Notas — análisis y datos de campo</a></p>
+    <img class="pie-logo" src="/logo.png" alt="Delta 4C" width="64" height="37" decoding="async">
+    <nav class="pie-acc">
+      <a href="https://wa.me/5493585177585?text=Hola%2C%20quiero%20la%20radiograf%C3%ADa%20de%20mi%20negocio" target="_blank" rel="noopener"><svg class="wa-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5l1-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z"/></svg><span>WhatsApp</span><i aria-hidden="true">→</i></a>
+      <a href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agendá una charla</span><i aria-hidden="true">→</i></a>
+      <a href="/notas"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/></svg><span>Notas: análisis y datos de campo</span><i aria-hidden="true">→</i></a>
+    </nav>
+    <p class="pie-legal"><span>© 2026 Delta 4C</span><span><a href="/">ES</a> · <a href="/en">EN</a></span></p>
   </div>
 </footer>
 
@@ -1728,6 +1804,29 @@ else (function(){
       tarjetas.forEach(function(t,i){var d=Math.abs(t.offsetLeft+t.offsetWidth/2-c); if(d<dist){dist=d;mejor=i;}});
       puntos.forEach(function(p,i){p.classList.toggle('on',i===mejor);});
     },{passive:true});
+  });
+})();
+/* celular: onda al tocar, pista de deslizar */
+(function(){
+  if(!matchMedia('(max-width:600px)').matches) return;
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!rm) [].forEach.call(document.querySelectorAll('.btn,.nav-wa,.pie-acc a'),function(b){
+    b.addEventListener('pointerdown',function(e){
+      var r=b.getBoundingClientRect(),o=document.createElement('span'),t=Math.max(r.width,r.height)/2;
+      o.className='onda';o.style.width=o.style.height=t+'px';
+      o.style.left=(e.clientX-r.left-t/2)+'px';o.style.top=(e.clientY-r.top-t/2)+'px';
+      b.appendChild(o);setTimeout(function(){o.remove();},650);
+    });
+  });
+  var ley=document.querySelector('.desliza'), charla=document.querySelector('.charla');
+  if(charla&&ley) charla.addEventListener('scroll',function(){ley.classList.add('fuera');},{passive:true,once:true});
+  if(rm||!('IntersectionObserver' in window)) return;
+  [].forEach.call(document.querySelectorAll('.charla,.ramas'),function(riel){
+    var io=new IntersectionObserver(function(en){
+      if(!en[0].isIntersecting) return; io.disconnect();
+      setTimeout(function(){ if(riel.scrollLeft<4) riel.classList.add('pista'); },350);
+    },{threshold:.6});
+    io.observe(riel);
   });
 })();
 /* celular: la rueda del camino. El punto recorre las seis estaciones de a una;
