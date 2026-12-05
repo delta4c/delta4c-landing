@@ -542,6 +542,30 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
 }
 @media (max-width:900px){html.webgl-on #gl-nos{display:none}}
 @media (max-width:600px){.orbita-wrap{display:none}}
+
+/* ============================== MOBILE (dic-2026) ==============================
+   En celular la página medía ~8.200 px: el ritmo de escritorio (mín. 4.5rem por lado de cada
+   sección) apilaba huecos de ~150 px. Acá se compacta el ritmo y se llevan a 44 px las áreas
+   táctiles. Sin cambios de copy, paleta ni tipografía. */
+@media (max-width:600px){
+  section{padding-block:3.25rem}
+  .hero{padding-block:2.5rem 1.25rem}
+  .hero .marco{gap:1.5rem}
+  .b3{display:none} /* con el hero más corto, su borde inferior quedaba cortado en seco */
+  .visual-hero{max-width:100%;justify-self:center}
+  html.webgl-on #gl-hero{aspect-ratio:480/340}
+  #dolores .encabezado,#automatizamos > .marco > .lead{margin-bottom:2.25rem}
+  .charla{gap:1.9rem}
+  #dolores .cierre,#ciclo .cierre,#nosotros .cierre{margin-top:2.5rem}
+  #nosotros h2{margin-bottom:2.25rem}
+  /* áreas táctiles */
+  .barra{padding-block:.55rem;gap:.75rem}
+  .logo{flex:none;min-height:44px}
+  .idioma{gap:0}
+  .idioma a,.idioma .actual{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:44px;padding:0 .3rem}
+  .nav-cta,.navlinks ~ .nav-cta{display:inline-flex;align-items:center;min-height:44px;margin-left:.4rem}
+  footer .a-notas a{display:inline-block;padding-block:.75rem}
+}
 @media print{
   canvas[id^="gl-"]{display:none !important}
   html.webgl-on .visual-hero .flujo{display:block}
