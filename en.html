@@ -554,6 +554,77 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
    Orden: titular + botón → las cinco preguntas en tarjetas que se pasan con el dedo →
    «Todo esto ya está en tus datos» → el camino en 3×2 → tres herramientas → cierre en navy. */
 .puntos,.rueda,.cel-ctas,.nav-wa,.desliza,.pie-logo,.pie-acc,.pie-legal{display:none}
+
+/* ============================== ESCRITORIO alineado con celular (dic-2026) ==============================
+   Mismas decisiones que en celular: WhatsApp es la puerta principal y Calendly la segunda, con la línea
+   de confianza; «Por qué nosotros» con tildes que se dibujan; pie de empresa. */
+@media (min-width:601px){
+  .nav-cta{display:none}
+  .nav-wa{display:inline-flex;align-items:center;gap:.45rem;margin-left:1.1rem;
+    font:600 .95rem/1 var(--f-t);color:var(--naranja-deep);text-decoration:none;white-space:nowrap;
+    border:1.5px solid var(--line-2);border-radius:999px;padding:.55rem 1.05rem;
+    transition:border-color .3s var(--exp),transform .3s var(--exp),box-shadow .3s var(--exp)}
+  .nav-wa:hover{border-color:var(--naranja);transform:translateY(-1px);box-shadow:0 8px 20px -12px rgba(180,87,28,.5)}
+  .nav-wa .wa-ico{width:18px;height:18px}
+
+  .cel-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:.8rem;margin:0 0 1.9rem}
+  .cel-ctas .confianza{flex-basis:100%;margin-top:.35rem}
+  .btn-segundo{color:var(--naranja-deep);border:1.5px solid var(--line-2);background:#fff}
+  .btn-segundo:hover{border-color:var(--naranja);transform:translateY(-2px)}
+  .cel-ctas.en-oscuro{justify-content:center;margin:0 0 .4rem}
+  .cel-ctas.en-oscuro .btn-segundo{background:transparent;color:#fff;border-color:rgba(255,255,255,.32)}
+  .cel-ctas.en-oscuro .btn-segundo:hover{border-color:#fff}
+  .panel .botones{display:none}
+  .confianza{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;font:500 .92rem/1.2 var(--f-t);color:var(--ink-2)}
+  .en-oscuro .confianza{justify-content:center;color:var(--ink-oscuro)}
+  .confianza span{display:inline-flex;align-items:center;gap:.4rem}
+  .confianza span::before{content:"";width:16px;height:16px;background:currentColor;
+    -webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+  .confianza .cf-1{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+  .confianza .cf-2{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7.5V12l3 2'/%3E%3C/svg%3E")}
+  .confianza .cf-3{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+  .confianza .cf-1::before{color:var(--verde)}
+  .en-oscuro .confianza .cf-1::before{color:#9fdcbf}
+
+  /* por qué nosotros: los cuatro diferenciales con tilde que se dibuja */
+  .franja{gap:.9rem 1.3rem;align-items:center}
+  .franja .dif b{font-size:1rem}
+  .hero .chips{display:none}
+  .hero .cel-ctas{margin-bottom:0}
+  .franja .sep,.franja .ico{display:none}
+  .franja .dif{display:inline-flex;align-items:center;gap:.55rem;position:relative}
+  .franja .dif::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;background:var(--verde-tinte)}
+  .franja .dif::after{content:"";position:absolute;left:0;top:50%;width:26px;height:26px;margin-top:-13px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155c42' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;clip-path:inset(0 100% 0 0);
+    transition:clip-path .55s var(--e-quart) calc(var(--j,0) * 140ms + 200ms)}
+  html.js .franja .dif{opacity:0;transform:translateY(8px);
+    transition:opacity .5s var(--e-quint) calc(var(--j,0) * 140ms),transform .5s var(--e-quint) calc(var(--j,0) * 140ms)}
+  .franja .dif:nth-of-type(2){--j:1} .franja .dif:nth-of-type(3){--j:2} .franja .dif:nth-of-type(4){--j:3}
+  html.js .franja.in .dif{opacity:1;transform:none}
+  html:not(.js) .franja .dif::after,.franja.in .dif::after{clip-path:inset(0)}
+
+  /* pie de empresa */
+  footer{text-align:left;background:#f6f7fa;padding-block:2.8rem 2.2rem}
+  footer .marco{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1rem 2.5rem}
+  footer .linea,footer .a-notas{display:none}
+  .pie-logo{display:block;grid-row:1;height:34px;width:auto}
+  footer .remate{grid-row:2;grid-column:1;margin:0;font-size:1.2rem}
+  .pie-acc{grid-row:1 / span 2;grid-column:2;justify-self:end;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
+  .pie-acc a{display:inline-flex;align-items:center;gap:.55rem;padding:.75rem 1.1rem;border-radius:999px;
+    border:1.5px solid var(--line-2);background:#fff;color:var(--ink);text-decoration:none;font:600 .95rem/1 var(--f-t);
+    transition:border-color .3s var(--exp),transform .3s var(--exp)}
+  .pie-acc a:hover{border-color:var(--naranja);transform:translateY(-2px)}
+  .pie-acc a svg{color:var(--naranja-deep);flex:none}
+  .pie-acc a i{display:none}
+  .pie-legal{grid-row:3;grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--line-2);padding-top:1.1rem;margin-top:.8rem;font:500 .88rem/1 var(--f-t);color:var(--ink-2)}
+  .pie-legal a{color:inherit;text-decoration:none;padding:.3rem}
+  .pie-legal a:hover{color:var(--naranja-deep)}
+}
+@media (min-width:601px) and (prefers-reduced-motion:reduce){
+  html.js .franja .dif{opacity:1;transform:none}
+  .franja .dif::after{clip-path:inset(0)}
+}
 @media (max-width:600px){
   main{display:flex;flex-direction:column}
   .hero{order:1} #dolores{order:2} #ciclo{order:3} #automatizamos{order:4} #nosotros{order:5} #cta{order:6}
@@ -949,16 +1020,16 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
           what already works</span>
       </h1>
       <p class="lead r" style="--d:.12s">We connect to the systems you already use, read your data without disrupting your billing, and build on top of what’s missing: from answering your questions to running your day-to-day.</p>
-      <ul class="chips r" style="--d:.18s">
-        <li><i class="dot d-azul"></i>Built on your systems</li>
-        <li><i class="dot d-verde"></i>We read, then build on top</li>
-        <li><i class="dot d-naranja"></i>We design, evaluate, execute</li>
-      </ul>
       <div class="cel-ctas">
         <a class="btn btn-primario" href="https://wa.me/5493585177585?text=Hi%2C%20I%27d%20like%20an%20X-ray%20of%20my%20business" target="_blank" rel="noopener"><svg class="wa-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M9 9.5c.3 2.5 2.5 4.7 5 5l1-1.3-1.8-.9-.8.8c-1-.4-1.8-1.2-2.2-2.2l.8-.8-.9-1.8z"/></svg><span>Message us on WhatsApp</span></a>
         <a class="btn btn-segundo" href="https://calendly.com/nicolasbaseggiodev/30min" target="_blank" rel="noopener"><span>Book a call</span> <span class="flecha" aria-hidden="true">→</span></a>
         <p class="confianza"><span class="cf-1">free</span><span class="cf-2">30 minutes</span><span class="cf-3">you pick the time</span></p>
       </div>
+      <ul class="chips r" style="--d:.18s">
+        <li><i class="dot d-azul"></i>Built on your systems</li>
+        <li><i class="dot d-verde"></i>We read, then build on top</li>
+        <li><i class="dot d-naranja"></i>We design, evaluate, execute</li>
+      </ul>
     </div>
     <div class="visual-hero r" style="--d:.2s">
     <canvas id="gl-hero" aria-hidden="true"></canvas>
