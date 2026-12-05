@@ -545,96 +545,78 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
 @media (max-width:600px){.orbita-wrap{display:none}}
 
 /* ============================== MOBILE (dic-2026) ==============================
-   Rediseño para celular (≤600px). En escritorio no cambia nada.
-   Criterio: una columna pensada para el pulgar, no la de escritorio apilada.
-   Cada sección es un bloque compacto de tarjetas; los gráficos que en un celular
-   no se leen (escena 3D, río, nudo) se sacan; un botón visible sin scrollear.
-   Sin cambios de copy, paleta ni tipografía: solo tokens de BRAND.md. */
+   Celular (≤600px). En escritorio no cambia nada.
+   Idea: en el celu manda lo que interpela — las preguntas del dueño. Orden:
+   titular + botón → las preguntas, grandes, una tras otra → «Todo esto ya está en tus
+   datos» → cómo trabajamos → qué hacemos → por qué nosotros → botón.
+   Poco texto: las bajadas y los párrafos largos quedan solo en escritorio.
+   Sin cambios de copy, paleta ni tipografía (tokens de BRAND.md). */
 @media (max-width:600px){
-  /* ritmo */
-  section{padding-block:3rem}
-  .cap{margin-bottom:.85rem;font-size:.95rem}
-  #problema h2,#dolores h2,#ciclo h2,#automatizamos h2,#nosotros h2{font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
-  .lead{font-size:1.06rem;line-height:1.6}
-  #dolores .cierre,#ciclo .cierre,#nosotros .cierre{
-    margin-top:2rem;text-align:left;font-size:1.35rem;line-height:1.3;
-    padding-left:1rem;border-left:3px solid var(--naranja)}
+  main{display:flex;flex-direction:column}
+  .hero{order:1} #dolores{order:2} #problema{order:3} #ciclo{order:4}
+  #automatizamos{order:5} #nosotros{order:6} #cta{order:7}
 
-  /* hero: titular + bajada + tres ideas + botón, sin escena */
-  .hero{padding-block:2.25rem 2.75rem}
-  .b3{display:none}
-  .visual-hero{display:none}
-  .hero h1{margin-bottom:1.2rem}
-  .hero .lead{margin-bottom:1.4rem}
-  .chips{flex-direction:column;gap:.55rem}
-  .chips li{border:0;background:none;padding:0;font:500 1rem/1.35 var(--f-t);color:var(--ink);box-shadow:none}
-  .chips li:hover{transform:none;box-shadow:none}
-  .hero-cta{display:flex;justify-content:center;width:100%;min-height:54px;margin-top:1.9rem}
+  /* ritmo y menos texto */
+  section{padding-block:2.75rem}
+  .cap{margin-bottom:.8rem;font-size:.95rem}
+  #ciclo h2,#automatizamos h2,#nosotros h2{font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
+  .hero .lead,.chips,#problema,#dolores .lead,#dolores .cierre,#ciclo .cierre,.ciclo-vuelve,
+  #automatizamos > .marco > .lead,.rama p,.cierre-auto,.cruce,#nosotros .cierre,.panel .lead{display:none}
 
-  /* problema */
-  #problema h2{margin-bottom:1.1rem}
+  /* hero: titular y botón */
+  .hero{padding-block:2.5rem 1rem}
+  .b3,.visual-hero{display:none}
+  .hero h1{margin-bottom:0}
+  .hero-cta{display:flex;justify-content:center;width:100%;min-height:56px;margin-top:2rem}
 
-  /* dolores: cada uno es una tarjeta — el dolor, lo que cuesta, la respuesta */
-  #dolores .encabezado{margin-bottom:1.6rem}
-  #dolores h2{margin-bottom:.9rem}
-  .charla{gap:.8rem}
-  .dolor{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.1rem 1rem;
-    box-shadow:0 10px 26px -22px rgba(36,42,61,.45)}
-  .dolor .avatar{display:none}
+  /* las preguntas: grandes, en la voz del dueño; la respuesta, una línea en verde */
+  #dolores{padding-top:1.5rem}
+  #dolores .marco{display:flex;flex-direction:column}
+  .charla{order:1;gap:0}
+  #dolores .encabezado{order:2;margin:2.4rem 0 0}
+  #dolores .encabezado .cap{display:none}
+  #dolores h2{font-size:2.05rem;line-height:1.08;letter-spacing:-.025em;margin:0}
+  .dolor{padding:1.6rem 0 1.5rem;border-top:1px solid var(--line)}
+  .dolor:last-child{border-bottom:1px solid var(--line)}
+  .dolor .avatar,.consecuencia{display:none}
   .turno,.dolor:nth-child(even) .turno.vos,.dolor:nth-child(odd) .turno.delta{display:block;padding:0}
   .globo{max-width:none;padding:0;border:0;background:none;border-radius:0;box-shadow:none}
   .globo:hover{transform:none;box-shadow:none}
-  .globo-vos{font:650 1.15rem/1.3 var(--f-d);letter-spacing:-.015em}
-  .consecuencia,.dolor:nth-child(even) .consecuencia{margin:.4rem 0 .85rem;font-size:.95rem}
-  .globo-delta{padding:.7rem .85rem;border-radius:12px;background:var(--verde-tinte);border:1px solid #cfe6da;
-    font-size:.98rem;line-height:1.4}
+  .globo-vos{font:700 1.75rem/1.12 var(--f-d);letter-spacing:-.025em;color:var(--ink)}
+  .globo-vos::before{content:"“";color:var(--naranja);margin-right:.05em}
+  .globo-vos::after{content:"”";color:var(--naranja);margin-left:.03em}
+  .globo-delta{margin-top:.8rem;padding:0;background:none;border:0;border-radius:0;
+    font:600 1rem/1.4 var(--f-t);color:var(--verde-deep)}
 
-  /* ciclo: los seis pasos en una grilla de 2, se lee de un vistazo */
-  #ciclo h2{margin-bottom:.4rem}
+  /* cómo trabajamos: los seis pasos en grilla de 2 */
+  #ciclo h2{margin-bottom:.3rem}
   .ciclo-lista{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
   .ciclo-lista li,.ciclo-lista li + li{border:1px solid var(--line);border-radius:14px;background:#fff;
     padding:.7rem .75rem;gap:.6rem;font-size:1rem}
   .ciclo-lista .n{width:30px;height:30px;font-size:.88rem}
-  .ciclo-vuelve{margin-top:.9rem;font-size:.95rem}
 
-  /* automatizamos: tres tarjetas y el cierre */
-  #automatizamos > .marco > .lead{margin-bottom:1.6rem}
+  /* qué hacemos: tres renglones, etiqueta + título */
+  #automatizamos h2{margin-bottom:1.3rem}
   .fuente-wrap{display:none}
-  .ramas{padding-left:0;margin-top:0;gap:.8rem}
+  .ramas{padding-left:0;margin-top:0;gap:0}
   .ramas::before{display:none}
-  .rama{width:100%;max-width:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.1rem}
+  .rama{width:100%;max-width:none;display:flex;align-items:center;gap:.8rem;padding:.95rem 0;border-top:1px solid var(--line)}
+  .rama:last-child{border-bottom:1px solid var(--line)}
   .rama:hover{transform:none}
-  .tag{margin-bottom:.6rem}
-  .rama h3{font-size:1.2rem;margin-bottom:.35rem}
-  .rama p{font-size:.97rem;line-height:1.55}
-  .cierre-auto{margin-top:.8rem;padding:1.1rem;border-radius:18px;gap:.75rem}
-  .cierre-auto p{font-size:1rem;line-height:1.55}
+  .tag{margin:0;flex:none;min-width:5.6rem;text-align:center}
+  .rama h3{font-size:1.15rem;margin:0}
 
-  /* nosotros: los dos mundos lado a lado, sin el nudo */
-  #nosotros h2{margin-bottom:1.5rem}
-  .cruce{grid-template-columns:1fr;gap:.6rem}
-  .medio{display:none}
-  .mundo{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1rem 1.05rem 1.1rem}
-  .mundo h3{font-size:1.1rem;line-height:1.2;margin-bottom:.7rem}
-  .mundo ul{display:flex;flex-wrap:wrap;gap:.45rem}
-  .mundo li,.mundo li + li{border:0;padding:.42rem .7rem;border-radius:999px;font-size:.93rem;line-height:1.2;
-    display:inline-flex;align-items:center}
-  .mundo-com li{background:var(--naranja-tinte)}
-  .mundo-tec li{background:var(--verde-tinte)}
-  .mundo-com li::before,.mundo-tec li::before{width:7px;height:7px;margin-right:.45rem}
-  .franja{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:.6rem;margin-top:.6rem;padding:0;border:0;text-align:left}
+  /* por qué nosotros: los cuatro diferenciales */
+  #nosotros h2{margin-bottom:1.3rem}
+  .franja{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:0;padding:0;border:0;text-align:left}
   .franja .sep{display:none}
-  .franja b{font-size:.95rem;line-height:1.3;padding:.85rem .9rem;border-radius:14px;
-    background:#fff;border:1px solid var(--line);color:var(--ink)}
+  .franja b{font-size:.98rem;line-height:1.3;padding:.9rem;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink)}
 
-  /* cta */
-  #cta{padding-top:1rem}
+  /* cierre */
+  #cta{padding-top:.5rem}
   .panel{border-radius:22px;padding:2.4rem 1.25rem 2rem}
-  .panel h2{font-size:1.95rem}
-  .panel .lead{font-size:1rem}
-  .panel .btn{width:100%;justify-content:center;min-height:54px}
-
-  /* footer */
+  .panel h2{font-size:2rem;margin-bottom:1.6rem}
+  .panel .btn{width:100%;justify-content:center;min-height:56px}
   footer{padding-block:2rem 2.4rem}
   .remate{font-size:1.2rem}
 
