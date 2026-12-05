@@ -553,11 +553,11 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
    (delta4/landing-variantes/mobile-2026-12/prototipos.html). En escritorio no cambia nada.
    Orden: titular + botón → las cinco preguntas en tarjetas que se pasan con el dedo →
    «Todo esto ya está en tus datos» → el camino en 3×2 → tres herramientas → cierre en navy. */
-.puntos{display:none}
+.puntos,.rueda{display:none}
 @media (max-width:600px){
   main{display:flex;flex-direction:column}
-  .hero{order:1} #dolores{order:2} #ciclo{order:3} #automatizamos{order:4} #cta{order:5}
-  #problema,#nosotros{display:none}
+  .hero{order:1} #dolores{order:2} #ciclo{order:3} #automatizamos{order:4} #nosotros{order:5} #cta{order:6}
+  #problema{display:none}
   .hero .lead,.chips,#dolores .lead,#dolores .cierre,#ciclo .cierre,
   #automatizamos > .marco > .lead,.rama p,.tag,.cierre-auto,.panel .lead{display:none}
 
@@ -602,34 +602,68 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
   .puntos i.on{width:22px;background:var(--naranja)}
   #dolores h2{order:4;margin:2.2rem 0 0}
 
-  /* el camino: 3×2 conectado */
+  /* el camino: la rueda (estaciones que se encienden una por una) */
   #ciclo{background:#f6f7fa}
-  #ciclo h2{margin-bottom:1.3rem}
-  .ciclo-lista{display:grid;grid-template-columns:repeat(3,1fr);row-gap:.6rem;margin:0}
-  .ciclo-lista li,.ciclo-lista li + li{position:relative;flex-direction:column;gap:.45rem;border:0;padding:.4rem .2rem;
-    text-align:center;font:600 .92rem/1.2 var(--f-d)}
-  .ciclo-lista .n,.ciclo-lista li:first-child .n,.ciclo-lista li:nth-child(4) .n,.ciclo-lista li:nth-child(5) .n{
-    position:relative;z-index:1;width:36px;height:36px;border:0;font-size:.92rem;
-    background:var(--naranja-tinte);color:var(--naranja-deep)}
-  .ciclo-lista li:nth-child(n+4) .n{background:var(--verde-tinte);color:var(--verde-deep)}
-  .ciclo-lista li:not(:nth-child(3n))::after{content:"";position:absolute;top:1.55rem;left:calc(50% + 24px);
-    width:calc(100% - 48px);height:2px;background:var(--line-2)}
-  .ciclo-vuelve{display:flex;justify-content:center;margin-top:.9rem;font-size:.95rem}
-  .ciclo-vuelve svg{color:var(--naranja)}
+  #ciclo h2{margin-bottom:.4rem}
+  .ciclo-lista{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .ciclo-vuelve{display:none}
+  .rueda{display:block;margin:0 -3vw}
+  .rueda svg{display:block;width:100%;height:auto;overflow:visible}
+  .ru-aro{stroke:var(--line-2);stroke-width:2;stroke-dasharray:3 9;stroke-linecap:round}
+  .ru-avance{stroke:var(--naranja);stroke-width:3;stroke-linecap:round;stroke-dasharray:6 6;
+    stroke-dashoffset:calc(6 - var(--av,0));transition:stroke-dashoffset 1.1s var(--e-quint)}
+  .rueda.reinicio .ru-avance{transition:stroke-dashoffset .5s var(--e-quart),opacity .5s;opacity:0}
+  .ru-punto{fill:var(--naranja);transform-origin:172px 150px;transform:rotate(calc(var(--av,0) * 60deg));
+    transition:transform 1.1s var(--e-quint)}
+  .rueda.reinicio .ru-punto{transition:none}
+  .ru-est circle{fill:#fff;stroke:var(--line-2);stroke-width:2;transform-box:fill-box;transform-origin:center;
+    transition:fill .4s,stroke .4s,transform .5s var(--e-quint)}
+  .ru-est text{font:700 14px var(--f-d);fill:var(--ink);text-anchor:middle;transition:fill .4s}
+  .ru-est.hecho circle{stroke:var(--naranja)}
+  .ru-est.ru-v.hecho circle{stroke:var(--verde)}
+  .ru-est.on circle{fill:var(--naranja);stroke:var(--naranja);transform:scale(1.18)}
+  .ru-est.ru-v.on circle{fill:var(--verde);stroke:var(--verde)}
+  .ru-est.on text{fill:#fff}
+  .ru-rot{font:600 13.5px var(--f-d);fill:var(--ink-2);transition:fill .4s}
+  .ru-rot.on{fill:var(--ink)}
+  .ru-paso{font:600 11px var(--f-t);fill:var(--ink-2);letter-spacing:.04em;text-transform:uppercase}
+  .ru-nombre{font:700 19px var(--f-d);fill:var(--ink);letter-spacing:-.01em}
+  .ru-vuelve{stroke:var(--naranja);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;
+    transform-box:fill-box;transform-origin:center;opacity:0;transition:opacity .4s}
+  .rueda.vuelta .ru-nombre,.rueda.quieta .ru-nombre{font-size:15.5px}
+  .rueda.vuelta .ru-vuelve,.rueda.quieta .ru-vuelve{opacity:1;}
+  .rueda.vuelta .ru-vuelve{animation:ru-gira 1.2s var(--e-quint)}
+  @keyframes ru-gira{from{transform:rotate(-360deg)}to{transform:none}}
 
-  /* tres herramientas */
+  /* tres herramientas: mosaicos de color que se deslizan */
   #automatizamos h2{margin-bottom:1.3rem}
-  .fuente-wrap{display:none}
-  .ramas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:0;justify-items:stretch}
+  .fuente-wrap,.corrientes{display:none}
+  .rio{display:flex;flex-direction:column;padding:0;margin:0}
+  #automatizamos{padding-bottom:1.6rem}
+  .ramas{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -4vw;
+    padding:.2rem 4vw 1rem;scroll-padding-inline:4vw;scrollbar-width:none}
+  .ramas::-webkit-scrollbar{display:none}
   .ramas::before{display:none}
-  .rama{max-width:none;border-radius:18px;padding:1.1rem .5rem;text-align:center}
+  html.js .ramas .r{opacity:1;transform:none;filter:none}
+  .rama{flex:0 0 min(230px,64vw);aspect-ratio:1;max-width:none;scroll-snap-align:start;border-radius:26px;
+    padding:1.3rem;display:flex;flex-direction:column;justify-content:space-between;text-align:left}
   .rama:hover{transform:none}
   .rama:nth-child(1){background:#eef0f6;color:var(--ink)}
   .rama:nth-child(2){background:var(--naranja-tinte);color:var(--naranja-deep)}
   .rama:nth-child(3){background:var(--verde-tinte);color:var(--verde-deep)}
-  .rama .ico{display:block;margin:0 auto .7rem;width:28px;height:28px}
-  .rama .ico svg{width:28px;height:28px}
-  .rama h3{font:650 .95rem/1.2 var(--f-d);color:inherit;margin:0}
+  .rama .ico{display:block;width:60px;height:60px;margin:0}
+  .rama .ico svg{width:60px;height:60px;stroke-width:1.7}
+  .rama h3{font:700 1.4rem/1.1 var(--f-d);letter-spacing:-.015em;color:inherit;margin:0}
+
+  /* por qué nosotros: lista con tilde */
+  #nosotros h2{font-size:1.55rem;line-height:1.12;letter-spacing:-.02em;margin-bottom:1.2rem}
+  #nosotros .cruce,#nosotros .cierre,.franja .sep,.franja .ico{display:none}
+  .franja{display:block;padding:0;margin:0;border:0;background:none;text-align:left}
+  .franja .dif{display:flex;align-items:center;gap:.85rem;padding:.9rem 0;border-top:1px solid var(--line)}
+  .franja .dif:last-child{border-bottom:1px solid var(--line)}
+  .franja .dif::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--verde-tinte) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23155c42' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/16px no-repeat}
+  .franja b{font:650 1.08rem/1.25 var(--f-d);color:var(--ink)}
 
   /* cierre a todo el ancho */
   #cta{padding:0}
@@ -985,7 +1019,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
       </article>
     </div>
 
-    <div class="puntos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <div class="puntos" data-riel=".charla" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <p class="cierre r">None of this gets fixed by changing your systems. It gets fixed by making them talk to each other, and seeing them together, in one place.</p>
   </div>
 </section>
@@ -1006,6 +1040,28 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
           <li><span class="n">5</span>Monitoring</li>
           <li><span class="n">6</span>Improvement</li>
         </ol>
+        <div class="rueda" aria-hidden="true" data-paso="step {n} of 6" data-fin="and the cycle|starts again">
+          <svg viewBox="-16 0 392 290" fill="none">
+            <circle class="ru-aro" cx="172" cy="150" r="86"/>
+            <circle class="ru-avance" cx="172" cy="150" r="86" pathLength="6" transform="rotate(-90 172 150)"/>
+            <g class="ru-punto"><circle cx="172" cy="64" r="6"/></g>
+            <g class="ru-est" style="--k:0"><circle cx="172" cy="64" r="17"/><text x="172" y="69.5">1</text></g>
+            <g class="ru-est" style="--k:1"><circle cx="246.5" cy="107" r="17"/><text x="246.5" y="112.5">2</text></g>
+            <g class="ru-est" style="--k:2"><circle cx="246.5" cy="193" r="17"/><text x="246.5" y="198.5">3</text></g>
+            <g class="ru-est ru-v" style="--k:3"><circle cx="172" cy="236" r="17"/><text x="172" y="241.5">4</text></g>
+            <g class="ru-est ru-v" style="--k:4"><circle cx="97.5" cy="193" r="17"/><text x="97.5" y="198.5">5</text></g>
+            <g class="ru-est" style="--k:5"><circle cx="97.5" cy="107" r="17"/><text x="97.5" y="112.5">6</text></g>
+            <text class="ru-rot" x="172" y="34" text-anchor="middle">X-ray</text>
+            <text class="ru-rot" x="270" y="104">Connection</text>
+            <text class="ru-rot" x="270" y="216">Build</text>
+            <text class="ru-rot" x="172" y="276" text-anchor="middle">Verification</text>
+            <text class="ru-rot" x="74" y="216" text-anchor="end">Monitoring</text>
+            <text class="ru-rot" x="74" y="104" text-anchor="end">Improvement</text>
+            <text class="ru-paso" x="172" y="138" text-anchor="middle">step 1 of 6</text>
+            <text class="ru-nombre" x="172" y="162" text-anchor="middle">X-ray</text>
+            <path class="ru-vuelve" d="M184 182a12 12 0 1 1-3.5-8.5M184 169v6h-6"/>
+          </svg>
+        </div>
         <p class="ciclo-vuelve"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 3v4h-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>and the cycle starts again</p>
       </div>
 
@@ -1094,6 +1150,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
           <p>When the decision carries ambiguity, responsibility, or consequences you can’t undo.</p>
         </div>
       </div>
+      <div class="puntos" data-riel=".ramas" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
     </div>
 
     <div class="cierre-auto r">
@@ -1655,16 +1712,58 @@ else (function(){
 })();
 </script>
 <script>
-/* carrusel de preguntas en celular: marca el punto de la tarjeta visible */
+/* celular: puntos que siguen a la tarjeta visible de cada carrusel */
 (function(){
-  var riel=document.querySelector('.charla'), puntos=[].slice.call(document.querySelectorAll('.puntos i'));
-  if(!riel||!puntos.length) return;
-  var tarjetas=[].slice.call(riel.children);
-  riel.addEventListener('scroll',function(){
-    var c=riel.scrollLeft+riel.clientWidth/2, mejor=0, dist=1e9;
-    tarjetas.forEach(function(t,i){var d=Math.abs(t.offsetLeft+t.offsetWidth/2-c); if(d<dist){dist=d;mejor=i;}});
-    puntos.forEach(function(p,i){p.classList.toggle('on',i===mejor);});
-  },{passive:true});
+  [].forEach.call(document.querySelectorAll('.puntos[data-riel]'),function(pp){
+    var riel=document.querySelector(pp.getAttribute('data-riel')); if(!riel) return;
+    var puntos=[].slice.call(pp.children), tarjetas=[].slice.call(riel.children);
+    riel.addEventListener('scroll',function(){
+      var c=riel.scrollLeft+riel.clientWidth/2, mejor=0, dist=1e9;
+      tarjetas.forEach(function(t,i){var d=Math.abs(t.offsetLeft+t.offsetWidth/2-c); if(d<dist){dist=d;mejor=i;}});
+      puntos.forEach(function(p,i){p.classList.toggle('on',i===mejor);});
+    },{passive:true});
+  });
+})();
+/* celular: la rueda del camino. El punto recorre las seis estaciones de a una;
+   al cerrar la vuelta aparece «and the cycle starts again» y arranca de nuevo.
+   Solo corre mientras se ve; con «reducir movimiento» queda quieta y completa. */
+(function(){
+  var rueda=document.querySelector('.rueda'); if(!rueda) return;
+  var est=rueda.querySelectorAll('.ru-est'), rot=rueda.querySelectorAll('.ru-rot');
+  var paso=rueda.querySelector('.ru-paso'), nombre=rueda.querySelector('.ru-nombre');
+  var nombres=[].map.call(rot,function(e){return e.textContent;});
+  var txtPaso=rueda.getAttribute('data-paso'), txtFin=rueda.getAttribute('data-fin').split('|');
+  var k=0, timer=null;
+  function pintar(){
+    rueda.style.setProperty('--av',k);
+    [].forEach.call(est,function(e,i){e.classList.toggle('on',i===k);e.classList.toggle('hecho',i<k);});
+    [].forEach.call(rot,function(e,i){e.classList.toggle('on',i<=k);});
+    paso.textContent=txtPaso.replace('{n}',k+1); nombre.textContent=nombres[k];
+  }
+  function final(){
+    [].forEach.call(est,function(e){e.classList.remove('on');e.classList.add('hecho');});
+    [].forEach.call(rot,function(e){e.classList.add('on');});
+    paso.textContent=txtFin[0]; nombre.textContent=txtFin[1];
+  }
+  function siguiente(){
+    if(k<5){ k++; pintar(); timer=setTimeout(siguiente,1700); return; }
+    rueda.style.setProperty('--av',6); final(); rueda.classList.add('vuelta');
+    timer=setTimeout(function(){
+      rueda.classList.remove('vuelta'); rueda.classList.add('reinicio'); k=0;
+      rueda.style.setProperty('--av',0);
+      [].forEach.call(est,function(e){e.classList.remove('hecho');});
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        rueda.classList.remove('reinicio'); pintar(); timer=setTimeout(siguiente,1700);
+      });});
+    },2600);
+  }
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ rueda.style.setProperty('--av',6); final(); rueda.classList.add('quieta'); return; }
+  pintar();
+  if(!('IntersectionObserver' in window)){ timer=setTimeout(siguiente,1700); return; }
+  new IntersectionObserver(function(en){
+    if(en[0].isIntersecting){ if(!timer) timer=setTimeout(siguiente,900); }
+    else { clearTimeout(timer); timer=null; }
+  },{threshold:.4}).observe(rueda);
 })();
 </script>
 </body>
