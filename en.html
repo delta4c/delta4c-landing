@@ -544,78 +544,98 @@ html.webgl-on #gl-nos{display:block;position:absolute;inset:0;width:100%;height:
 @media (max-width:900px){html.webgl-on #gl-nos{display:none}}
 @media (max-width:600px){.orbita-wrap{display:none}}
 
+/* íconos que solo se ven en celular; en escritorio no ocupan lugar */
+.ico{display:none}
+.dif{display:contents}
+
 /* ============================== MOBILE (dic-2026) ==============================
-   Celular (≤600px). En escritorio no cambia nada.
-   Idea: en el celu manda lo que interpela — las preguntas del dueño. Orden:
-   titular + botón → las preguntas, grandes, una tras otra → «Todo esto ya está en tus
-   datos» → cómo trabajamos → qué hacemos → por qué nosotros → botón.
-   Poco texto: las bajadas y los párrafos largos quedan solo en escritorio.
-   Sin cambios de copy, paleta ni tipografía (tokens de BRAND.md). */
+   Celular (≤600px), dirección «Carrusel» elegida por Nico entre seis prototipos
+   (delta4/landing-variantes/mobile-2026-12/prototipos.html). En escritorio no cambia nada.
+   Orden: titular + botón → las cinco preguntas en tarjetas que se pasan con el dedo →
+   «Todo esto ya está en tus datos» → el camino en 3×2 → tres herramientas → cierre en navy. */
+.puntos{display:none}
 @media (max-width:600px){
   main{display:flex;flex-direction:column}
-  .hero{order:1} #dolores{order:2} #problema{order:3} #ciclo{order:4}
-  #automatizamos{order:5} #nosotros{order:6} #cta{order:7}
+  .hero{order:1} #dolores{order:2} #ciclo{order:3} #automatizamos{order:4} #cta{order:5}
+  #problema,#nosotros{display:none}
+  .hero .lead,.chips,#dolores .lead,#dolores .cierre,#ciclo .cierre,
+  #automatizamos > .marco > .lead,.rama p,.tag,.cierre-auto,.panel .lead{display:none}
 
-  /* ritmo y menos texto */
-  section{padding-block:2.75rem}
+  section{padding-block:2.6rem}
   .cap{margin-bottom:.8rem;font-size:.95rem}
-  #ciclo h2,#automatizamos h2,#nosotros h2{font-size:1.9rem;line-height:1.1;letter-spacing:-.02em}
-  .hero .lead,.chips,#problema,#dolores .lead,#dolores .cierre,#ciclo .cierre,.ciclo-vuelve,
-  #automatizamos > .marco > .lead,.rama p,.cierre-auto,.cruce,#nosotros .cierre,.panel .lead{display:none}
+  #ciclo h2,#automatizamos h2,#dolores h2{font-size:1.9rem;line-height:1.08;letter-spacing:-.025em}
 
-  /* hero: titular y botón */
-  .hero{padding-block:2.5rem 1rem}
+  /* hero */
+  .hero{padding-block:2.4rem 1.4rem}
   .b3,.visual-hero{display:none}
   .hero h1{margin-bottom:0}
-  .hero-cta{display:flex;justify-content:center;width:100%;min-height:56px;margin-top:2rem}
+  .hero-cta{display:flex;justify-content:center;width:100%;min-height:56px;margin-top:1.9rem}
 
-  /* las preguntas: grandes, en la voz del dueño; la respuesta, una línea en verde */
-  #dolores{padding-top:1.5rem}
+  /* preguntas: carrusel */
+  #dolores{padding-top:1rem}
   #dolores .marco{display:flex;flex-direction:column}
-  .charla{order:1;gap:0}
-  #dolores .encabezado{order:2;margin:2.4rem 0 0}
-  #dolores .encabezado .cap{display:none}
-  #dolores h2{font-size:2.05rem;line-height:1.08;letter-spacing:-.025em;margin:0}
-  .dolor{padding:1.6rem 0 1.5rem;border-top:1px solid var(--line)}
-  .dolor:last-child{border-bottom:1px solid var(--line)}
+  #dolores .encabezado{display:contents}
+  #dolores .encabezado .cap{order:1}
+  .charla{order:2;flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-inline:-4vw;padding:.3rem 4vw 1rem;scroll-padding-inline:4vw;scrollbar-width:none;counter-reset:dolor}
+  .charla::-webkit-scrollbar{display:none}
+  html.js .charla .r{opacity:1;transform:none;filter:none}
+  .dolor{flex:0 0 min(300px,80vw);min-height:330px;scroll-snap-align:center;counter-increment:dolor;
+    display:flex;flex-direction:column;justify-content:space-between;gap:1rem;
+    border-radius:26px;padding:1.5rem 1.35rem 1.35rem;background:var(--navy);color:#fff}
+  .dolor:nth-child(even){background:#fff;color:var(--ink);border:1.5px solid var(--line-2)}
+  .dolor::before{content:"0" counter(dolor) " / 05";font:700 .85rem/1 var(--f-t);letter-spacing:.06em;color:var(--naranja)}
   .dolor .avatar,.consecuencia{display:none}
   .turno,.dolor:nth-child(even) .turno.vos,.dolor:nth-child(odd) .turno.delta{display:block;padding:0}
+  .turno.vos{flex:1;display:flex;align-items:center}
   .globo{max-width:none;padding:0;border:0;background:none;border-radius:0;box-shadow:none}
   .globo:hover{transform:none;box-shadow:none}
-  .globo-vos{font:700 1.75rem/1.12 var(--f-d);letter-spacing:-.025em;color:var(--ink)}
-  .globo-vos::before{content:"“";color:var(--naranja);margin-right:.05em}
-  .globo-vos::after{content:"”";color:var(--naranja);margin-left:.03em}
-  .globo-delta{margin-top:.8rem;padding:0;background:none;border:0;border-radius:0;
-    font:600 1rem/1.4 var(--f-t);color:var(--verde-deep)}
+  .globo-vos{font:700 1.75rem/1.1 var(--f-d);letter-spacing:-.02em;color:inherit}
+  .globo-vos::before{content:"“"}
+  .globo-vos::after{content:"”"}
+  .globo-delta{padding:.8rem .9rem;border-radius:14px;border:0;background:rgba(255,255,255,.09);color:#d8f0e4;
+    font:600 .98rem/1.35 var(--f-t)}
+  .globo-delta svg{color:currentColor}
+  .dolor:nth-child(even) .globo-delta{background:var(--verde-tinte);color:var(--verde-deep)}
+  .puntos{order:3;display:flex;gap:6px;justify-content:center;margin-top:.2rem}
+  .puntos i{width:7px;height:7px;border-radius:4px;background:var(--line-2);transition:width .3s var(--exp),background-color .3s var(--exp)}
+  .puntos i.on{width:22px;background:var(--naranja)}
+  #dolores h2{order:4;margin:2.2rem 0 0}
 
-  /* cómo trabajamos: los seis pasos en grilla de 2 */
-  #ciclo h2{margin-bottom:.3rem}
-  .ciclo-lista{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
-  .ciclo-lista li,.ciclo-lista li + li{border:1px solid var(--line);border-radius:14px;background:#fff;
-    padding:.7rem .75rem;gap:.6rem;font-size:1rem}
-  .ciclo-lista .n{width:30px;height:30px;font-size:.88rem}
+  /* el camino: 3×2 conectado */
+  #ciclo{background:#f6f7fa}
+  #ciclo h2{margin-bottom:1.3rem}
+  .ciclo-lista{display:grid;grid-template-columns:repeat(3,1fr);row-gap:.6rem;margin:0}
+  .ciclo-lista li,.ciclo-lista li + li{position:relative;flex-direction:column;gap:.45rem;border:0;padding:.4rem .2rem;
+    text-align:center;font:600 .92rem/1.2 var(--f-d)}
+  .ciclo-lista .n,.ciclo-lista li:first-child .n,.ciclo-lista li:nth-child(4) .n,.ciclo-lista li:nth-child(5) .n{
+    position:relative;z-index:1;width:36px;height:36px;border:0;font-size:.92rem;
+    background:var(--naranja-tinte);color:var(--naranja-deep)}
+  .ciclo-lista li:nth-child(n+4) .n{background:var(--verde-tinte);color:var(--verde-deep)}
+  .ciclo-lista li:not(:nth-child(3n))::after{content:"";position:absolute;top:1.55rem;left:calc(50% + 24px);
+    width:calc(100% - 48px);height:2px;background:var(--line-2)}
+  .ciclo-vuelve{display:flex;justify-content:center;margin-top:.9rem;font-size:.95rem}
+  .ciclo-vuelve svg{color:var(--naranja)}
 
-  /* qué hacemos: tres renglones, etiqueta + título */
+  /* tres herramientas */
   #automatizamos h2{margin-bottom:1.3rem}
   .fuente-wrap{display:none}
-  .ramas{padding-left:0;margin-top:0;gap:0}
+  .ramas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;margin:0;justify-items:stretch}
   .ramas::before{display:none}
-  .rama{width:100%;max-width:none;display:flex;align-items:center;gap:.8rem;padding:.95rem 0;border-top:1px solid var(--line)}
-  .rama:last-child{border-bottom:1px solid var(--line)}
+  .rama{max-width:none;border-radius:18px;padding:1.1rem .5rem;text-align:center}
   .rama:hover{transform:none}
-  .tag{margin:0;flex:none;min-width:5.6rem;text-align:center}
-  .rama h3{font-size:1.15rem;margin:0}
+  .rama:nth-child(1){background:#eef0f6;color:var(--ink)}
+  .rama:nth-child(2){background:var(--naranja-tinte);color:var(--naranja-deep)}
+  .rama:nth-child(3){background:var(--verde-tinte);color:var(--verde-deep)}
+  .rama .ico{display:block;margin:0 auto .7rem;width:28px;height:28px}
+  .rama .ico svg{width:28px;height:28px}
+  .rama h3{font:650 .95rem/1.2 var(--f-d);color:inherit;margin:0}
 
-  /* por qué nosotros: los cuatro diferenciales */
-  #nosotros h2{margin-bottom:1.3rem}
-  .franja{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:0;padding:0;border:0;text-align:left}
-  .franja .sep{display:none}
-  .franja b{font-size:.98rem;line-height:1.3;padding:.9rem;border-radius:14px;background:#fff;border:1px solid var(--line);color:var(--ink)}
-
-  /* cierre */
-  #cta{padding-top:.5rem}
-  .panel{border-radius:22px;padding:2.4rem 1.25rem 2rem}
-  .panel h2{font-size:2rem;margin-bottom:1.6rem}
+  /* cierre a todo el ancho */
+  #cta{padding:0}
+  #cta .marco{width:100%}
+  .panel{border-radius:0;padding:2.6rem 1.25rem}
+  .panel h2{font-size:1.95rem;margin-bottom:1.5rem}
   .panel .btn{width:100%;justify-content:center;min-height:56px}
   footer{padding-block:2rem 2.4rem}
   .remate{font-size:1.2rem}
@@ -965,6 +985,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
       </article>
     </div>
 
+    <div class="puntos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
     <p class="cierre r">None of this gets fixed by changing your systems. It gets fixed by making them talk to each other, and seeing them together, in one place.</p>
   </div>
 </section>
@@ -1058,17 +1079,17 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
       </svg>
       <div class="ramas">
         <div class="rama r" style="--d:.05s">
-          <span class="tag t-cod">[code]</span>
+          <span class="ico ico-cod"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><span class="tag t-cod">[code]</span>
           <h3>Custom software</h3>
           <p>When the rules are clear and they repeat. This is where the numbers live, and the tasks eating your hours today.</p>
         </div>
         <div class="rama r" style="--d:.15s">
-          <span class="tag t-mod">[model]</span>
+          <span class="ico ico-mod"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5 5 1.9-5 1.9-1.9 5-1.9-5-5-1.9 5-1.9z"/><path d="M19 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span class="tag t-mod">[model]</span>
           <h3>An agent</h3>
           <p>When it has to check several sources, decide the next step and carry it out. It coordinates, evaluates and executes: like someone on your team who never forgets a thing.</p>
         </div>
         <div class="rama r" style="--d:.25s">
-          <span class="tag t-hum">[human]</span>
+          <span class="ico ico-hum"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20.5c.8-3.8 3.9-6 7.5-6s6.7 2.2 7.5 6"/></svg></span><span class="tag t-hum">[human]</span>
           <h3>A human in control</h3>
           <p>When the decision carries ambiguity, responsibility, or consequences you can’t undo.</p>
         </div>
@@ -1094,6 +1115,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
     <div class="cruce r" style="--d:.08s">
       <canvas id="gl-nos" aria-hidden="true"></canvas>
       <div class="mundo mundo-com">
+        <span class="ico ico-mundo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.5" width="18" height="13" rx="2.5"/><path d="M8.5 7.5V5.5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
         <h3>The commercial world</h3>
         <ul>
           <li>processes</li>
@@ -1108,6 +1130,7 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
         <span class="hilo" aria-hidden="true"></span>
       </div>
       <div class="mundo mundo-tec">
+        <span class="ico ico-mundo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></span>
         <h3>The technical world</h3>
         <ul>
           <li>the data and the systems</li>
@@ -1119,10 +1142,10 @@ html.js .cierre-auto.in .switch{animation:switch-glow 1s var(--e-quart) .45s}
     </div>
 
     <div class="franja r">
-      <b>Custom, not off-the-shelf</b><span class="sep" aria-hidden="true">·</span>
-      <b>In weeks, not years</b><span class="sep" aria-hidden="true">·</span>
-      <b>Direct line to the person who builds it</b><span class="sep" aria-hidden="true">·</span>
-      <b>On site, training your team</b>
+      <span class="dif"><span class="ico ico-med"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17L17 3l4 4L7 21z"/><path d="M7.5 12.5l2 2M10.5 9.5l2 2M13.5 6.5l2 2"/></svg></span><b>Custom, not off-the-shelf</b></span><span class="sep" aria-hidden="true">·</span>
+      <span class="dif"><span class="ico ico-sem"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><b>In weeks, not years</b></span><span class="sep" aria-hidden="true">·</span>
+      <span class="dif"><span class="ico ico-dir"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/></svg></span><b>Direct line to the person who builds it</b></span><span class="sep" aria-hidden="true">·</span>
+      <span class="dif"><span class="ico ico-emp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5V7l6-3.5V20.5M10 9h10v11.5M2.5 20.5h19"/><path d="M13.5 12.5h3M13.5 16h3M6.5 9.5h1M6.5 13h1M6.5 16.5h1"/></svg></span><b>On site, training your team</b></span>
     </div>
 
     <p class="cierre r">We turn understanding your business into software that works: more productivity today, ready to scale tomorrow.</p>
@@ -1629,6 +1652,19 @@ else (function(){
     document.documentElement.classList.remove('webgl-on');
     document.documentElement.classList.add('webgl-off');
   }
+})();
+</script>
+<script>
+/* carrusel de preguntas en celular: marca el punto de la tarjeta visible */
+(function(){
+  var riel=document.querySelector('.charla'), puntos=[].slice.call(document.querySelectorAll('.puntos i'));
+  if(!riel||!puntos.length) return;
+  var tarjetas=[].slice.call(riel.children);
+  riel.addEventListener('scroll',function(){
+    var c=riel.scrollLeft+riel.clientWidth/2, mejor=0, dist=1e9;
+    tarjetas.forEach(function(t,i){var d=Math.abs(t.offsetLeft+t.offsetWidth/2-c); if(d<dist){dist=d;mejor=i;}});
+    puntos.forEach(function(p,i){p.classList.toggle('on',i===mejor);});
+  },{passive:true});
 })();
 </script>
 </body>
